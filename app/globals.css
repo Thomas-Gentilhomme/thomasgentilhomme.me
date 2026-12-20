@@ -5,7 +5,7 @@
   --foreground: #171717;
 }
 
-/* Les polices (--font-manrope, --font-cormorant, --font-geist-mono) sont
+/* Les polices (--font-jakarta, --font-cormorant, --font-geist-mono) sont
    chargées par next/font dans app/layout.tsx, puis associées ici à Tailwind :
    font-sans = texte courant, font-heading = titres, font-mono = code. */
 @theme inline {

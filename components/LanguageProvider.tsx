@@ -4,7 +4,7 @@ import {
   createContext,
   useContext,
   useEffect,
-  useState,
+  useSyncExternalStore,
   type ReactNode,
 } from "react";
 import type { Lang } from "@/content/site";
@@ -14,12 +14,37 @@ type LanguageContextValue = {
   setLang: (lang: Lang) => void;
 };
 
+const STORAGE_KEY = "lang";
+
 const LanguageContext = createContext<LanguageContextValue | null>(null);
 
-export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLang] = useState<Lang>("en");
+const listeners = new Set<() => void>();
 
-  // Garde l'attribut <html lang="..."> synchronisé (accessibilité, SEO).
+function subscribe(callback: () => void) {
+  listeners.add(callback);
+  window.addEventListener("storage", callback);
+  return () => {
+    listeners.delete(callback);
+    window.removeEventListener("storage", callback);
+  };
+}
+
+function getSnapshot(): Lang {
+  return localStorage.getItem(STORAGE_KEY) === "fr" ? "fr" : "en";
+}
+
+function getServerSnapshot(): Lang {
+  return "en";
+}
+
+function setLang(next: Lang) {
+  localStorage.setItem(STORAGE_KEY, next);
+  listeners.forEach((callback) => callback());
+}
+
+export function LanguageProvider({ children }: { children: ReactNode }) {
+  const lang = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
+
   useEffect(() => {
     document.documentElement.lang = lang;
   }, [lang]);

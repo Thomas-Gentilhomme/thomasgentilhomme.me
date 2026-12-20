@@ -3,6 +3,7 @@
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { content, profile, type Entry } from "@/content/site";
 import { useLanguage } from "@/components/LanguageProvider";
+import { RichText } from "@/components/RichText";
 
 const linkClass =
   "underline underline-offset-4 transition-opacity hover:opacity-60";
@@ -16,19 +17,17 @@ const socialLinks = [
 function Section({ title, entries }: { title: string; entries: Entry[] }) {
   return (
     <details className="group py-2">
-      <summary className="flex cursor-pointer list-none items-center gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
-        <span
-          aria-hidden
-          className="text-xs transition-transform group-open:rotate-90"
-        >
-          ▸
-        </span>
+      <summary className="flex cursor-pointer list-none items-center justify-between gap-2 text-sm font-medium [&::-webkit-details-marker]:hidden">
         {title}
+        <span aria-hidden className="w-3 text-center text-sm leading-none">
+          <span className="group-open:hidden">+</span>
+          <span className="hidden group-open:inline">-</span>
+        </span>
       </summary>
       <ul className="mt-2 flex flex-col gap-2 pl-5">
-        {entries.map((entry) => (
+        {entries.filter((entry) => !entry.more).map((entry) => (
           <li key={`${entry.title}-${entry.subtitle}`}>
-            <p className="text-sm font-medium">
+            <p className="text-xs font-medium">
               {entry.href ? (
                 <a
                   href={entry.href}
@@ -65,9 +64,13 @@ export default function DetailsColumn() {
     // le côté droit de l'écran vide ; self-start + pt-16 l'alignent en haut,
     // au même niveau que la colonne centrale.
     <section className="flex max-w-sm flex-col gap-4 px-6 md:self-start md:px-0 md:pt-16">
-      <p className="whitespace-pre-line text-sm leading-6">
-        {t.description}
-      </p>
+      <div className="flex flex-col gap-2 text-xs leading-6">
+        {t.description.split("\n\n").map((paragraph) => (
+          <p key={paragraph}>
+            <RichText text={paragraph} linkClassName={linkClass} />
+          </p>
+        ))}
+      </div>
 
       <div>
         <Section title={t.nav.education} entries={t.education} />
@@ -75,7 +78,7 @@ export default function DetailsColumn() {
         <Section title={t.nav.projects} entries={t.projects} />
       </div>
 
-      <div className="flex flex-col items-start gap-2 text-sm">
+      <div className="flex flex-col items-start gap-2 text-xs">
         <a href={`mailto:${profile.email}`} className={linkClass}>
           {profile.email}
         </a>

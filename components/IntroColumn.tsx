@@ -17,9 +17,12 @@ export default function IntroColumn() {
   const t = content[lang];
 
   return (
-    <section className="px-6 md:self-start md:px-0 md:pt-16">
+    <section className="px-6 md:sticky md:top-0 md:self-start md:px-0 md:pt-16">
       <h1 className="font-heading text-2xl font-semibold tracking-tight">
-        Thomas <br/>Gentilhomme
+        <Link href="/">
+          Thomas <br />
+          Gentilhomme
+        </Link>
       </h1>
       <nav aria-label="Pages" className="mt-6 flex flex-col gap-4 text-sm">
         {routes.map(({ href, key }) => (

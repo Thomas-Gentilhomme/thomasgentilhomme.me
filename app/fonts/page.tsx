@@ -7,6 +7,7 @@
 //  3. Enregistre : la page se recharge toute seule.
 
 import type { Metadata } from "next";
+import { stripLinks } from "@/components/RichText";
 import {
   Caveat,
   Cormorant_Garamond,
@@ -86,7 +87,7 @@ function Sample({ candidate }: { candidate: Candidate }) {
         {/* Description + une entrée, comme la colonne de droite */}
         <div>
           <p className="whitespace-pre-line text-sm leading-6">
-            {en.description.split("\n\n")[0]}
+            {stripLinks(en.description.split("\n\n")[0])}
           </p>
           <div className="mt-4">
             <p className="text-sm font-medium">{en.experience[0].title}</p>
