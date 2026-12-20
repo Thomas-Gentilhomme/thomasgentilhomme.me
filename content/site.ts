@@ -14,7 +14,7 @@ export type Entry = {
 
 export type Copy = {
   nav: { about: string; education: string; experience: string; projects: string };
-  description: string;
+  description: { short: string; long: string };
   education: Entry[];
   experience: Entry[];
   projects: Entry[];
@@ -37,11 +37,17 @@ export const content: Record<Lang, Copy> = {
       experience: "Expérience",
       projects: "Projets",
     },
-    description: [
-      "Je suis un Ingénieur IA et Data Scientist avec plus de 4 ans d'expérience, travaillant actuellement chez [Ekimetrics](https://www.ekimetrics.com/).",
-      "J'ai travaillé sur divers projets, notamment des systèmes basés sur des LLM, de la modélisation statistique bayésienne ainsi que du développement et du déploiement Python.",
-      "Ma formation comprend des diplômes de Télécom Paris, HEC Paris, l'École Polytechnique et EURECOM.",
-    ].join("\n\n"),
+    description : {
+      short: [
+        "Ingénieur spécialisé en IA et Data Science, je travaille actuellement chez [Ekimetrics](https://www.ekimetrics.com/).",
+        "Je code par plaisir, tout en essayant de développer des projets sportifs et cullinaires..",
+      ].join("\n\n"),
+      long: [
+        "Je suis un Ingénieur IA et Data Scientist avec plus de 4 ans d'expérience, travaillant actuellement chez [Ekimetrics](https://www.ekimetrics.com/).",
+        "J'ai travaillé sur divers projets, notamment des systèmes basés sur des LLM, de la modélisation statistique bayésienne ainsi que du développement et du déploiement Python.",
+        "Ma formation comprend des diplômes de Télécom Paris, HEC Paris, l'École Polytechnique et EURECOM.",
+      ].join("\n\n"),
+    },
     education: [
       {
         title: "École Polytechnique",
@@ -238,11 +244,17 @@ export const content: Record<Lang, Copy> = {
       experience: "Experience",
       projects: "Projects",
     },
-    description: [
-      "I am an 4+years experienced AI Engineer and Data Scientist, currently working at [Ekimetrics](https://www.ekimetrics.com/).",
-      "I have experience working on various projects, including LLM-based systems, Bayesian statistical modeling and Python development & deployment.",
-      "My education includes degrees from Télécom Paris, HEC Paris, École Polytechnique, and EURECOM.",
-    ].join("\n\n"),
+    description: {
+      short: [
+        "I am an AI Engineer and Data Scientist with 4+ years of experience, currently working at [Ekimetrics](https://www.ekimetrics.com/).",
+        "I enjoy coding for fun, while also trying to develop sports and culinary projects.",
+      ].join("\n\n"),
+      long: [
+        "I am an 4+years experienced AI Engineer and Data Scientist, currently working at [Ekimetrics](https://www.ekimetrics.com/).",
+        "I have experience working on various projects, including LLM-based systems, Bayesian statistical modeling and Python development & deployment.",
+        "My education includes degrees from Télécom Paris, HEC Paris, École Polytechnique, and EURECOM.",
+      ].join("\n\n"),
+    },
     education: [
       {
         title: "École Polytechnique",

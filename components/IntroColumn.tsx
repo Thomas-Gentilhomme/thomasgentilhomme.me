@@ -1,8 +1,10 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { content } from "@/content/site";
 import { useLanguage } from "@/components/LanguageProvider";
+import TypedText from "@/components/TypedText";
 
 const routes = [
   { href: "/about", key: "about" },
@@ -15,13 +17,17 @@ const routes = [
 export default function IntroColumn() {
   const { lang } = useLanguage();
   const t = content[lang];
+  const pathname = usePathname();
 
   return (
     <section className="px-6 md:sticky md:top-0 md:self-start md:px-0 md:pt-16">
       <h1 className="font-heading text-2xl font-semibold tracking-tight">
         <Link href="/">
-          Thomas <br />
-          Gentilhomme
+          <TypedText
+            key={pathname}
+            lines={["Thomas", "Gentilhomme"]}
+            animate={pathname === "/"}
+          />
         </Link>
       </h1>
       <nav aria-label="Pages" className="mt-6 flex flex-col gap-4 text-sm">

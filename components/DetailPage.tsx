@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { content, profile, type Entry } from "@/content/site";
 import { useLanguage } from "@/components/LanguageProvider";
 import { RichText } from "@/components/RichText";
+import TypedText from "@/components/TypedText";
 
 export type DetailSection = "about" | "education" | "experience" | "projects";
 
@@ -54,12 +55,12 @@ export default function DetailPage({ section }: { section: DetailSection }) {
     // la 3ᵉ colonne. md:py-16 donne de l'air en haut et en bas quand on défile.
     <section className="flex max-w-2xl flex-col gap-8 px-6 md:self-start md:px-0 md:py-16">
       <h2 className="font-heading text-3xl font-semibold tracking-tight">
-        {t.nav[section]}
+        <TypedText key={`${section}-${lang}`} lines={[t.nav[section]]} startMs={250} />
       </h2>
 
       {section === "about" ? (
         <div className="flex flex-col gap-4 text-xs leading-6">
-          {t.description.split("\n\n").map((paragraph) => (
+          {t.description.long.split("\n\n").map((paragraph) => (
             <p key={paragraph}>
               <RichText text={paragraph} linkClassName={linkClass} />
             </p>

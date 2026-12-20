@@ -65,7 +65,7 @@ export default function DetailsColumn() {
     // au même niveau que la colonne centrale.
     <section className="flex max-w-sm flex-col gap-4 px-6 md:self-start md:px-0 md:pt-16">
       <div className="flex flex-col gap-2 text-xs leading-6">
-        {t.description.split("\n\n").map((paragraph) => (
+        {t.description.short.split("\n\n").map((paragraph) => (
           <p key={paragraph}>
             <RichText text={paragraph} linkClassName={linkClass} />
           </p>
