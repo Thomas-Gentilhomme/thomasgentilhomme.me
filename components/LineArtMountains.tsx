@@ -17,14 +17,21 @@ export default function LineArtMountains() {
   const uid = useId().replace(/:/g, "");
 
   return (
+    // Téléphone : posées en bas de la page (absolute), on les découvre en
+    // défilant jusqu'en bas, donc le texte ne passe jamais dessus.
+    // Écran large (md:) : fixées en bas de l'écran, comme avant.
     <div
       aria-hidden
-      className="pointer-events-none fixed inset-x-0 bottom-0 -z-10 h-[34vh] text-mountain"
+      className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[24vh] overflow-hidden text-mountain md:fixed md:h-[34vh]"
     >
+      {/* Le dessin est étiré pour remplir la boîte. Sur un écran étroit il serait
+          comprimé en largeur (sommets trop pointus) : on lui garde donc au moins
+          1000 px de large, centré, et les côtés débordent (cachés). */}
       <svg
+        id="mountains" // repère pour le coureur (TrailRunner), qui lit sa position à l'écran
         viewBox={`0 0 ${W} ${H}`}
         preserveAspectRatio="none"
-        className="absolute inset-0 size-full"
+        className="absolute bottom-0 left-1/2 h-full w-full min-w-[1000px] -translate-x-1/2"
       >
         <defs>
           {/* Deux directions de hachures : un flanc penché à gauche, l'autre à droite. */}

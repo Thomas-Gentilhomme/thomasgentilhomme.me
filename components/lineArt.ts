@@ -141,3 +141,13 @@ export function ridgeFacets(
   }
   return { edge: edgePath, filled };
 }
+
+/**
+ * Ligne d'horizon des montagnes : en chaque x (unités du viewBox), le point le
+ * plus haut de tous les plans (y le plus petit). C'est la ligne visible sur
+ * laquelle court le mini-moi.
+ */
+export function skylineY(x: number) {
+  const cx = Math.min(W - 0.01, Math.max(0, x));
+  return Math.min(...layers.map((l) => crestY(l, cx)));
+}

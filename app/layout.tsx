@@ -7,6 +7,8 @@ import Credits from "@/components/Credits";
 import LineArtMountains from "@/components/LineArtMountains";
 import WatercolorBackground from "@/components/WatercolorBackground";
 import { LanguageProvider } from "@/components/LanguageProvider";
+import { StageProvider } from "@/components/StageProvider";
+import TrailRunner from "@/components/TrailRunner";
 import "./globals.css";
 
 // Titres (le nom)
@@ -42,10 +44,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           }}
         />
       </head>
-      <body className="min-h-full flex flex-col">
+      <body className="relative min-h-full flex flex-col">
         <WatercolorBackground />
         <LineArtMountains />
-        <LanguageProvider>{children}</LanguageProvider>
+        <LanguageProvider>
+          {/* État partagé portrait ↔ coureur (voir StageProvider.tsx). */}
+          <StageProvider>
+            {children}
+            <TrailRunner />
+          </StageProvider>
+        </LanguageProvider>
         <Credits />
       </body>
     </html>

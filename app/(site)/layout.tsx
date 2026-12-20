@@ -1,4 +1,5 @@
 import FaceSvg from "@/components/FaceSvgBis";
+import FaceButton from "@/components/FaceButton";
 import LanguageSwitch from "@/components/LanguageSwitch";
 import ThemeToggle from "@/components/ThemeToggle";
 import IntroColumn from "@/components/IntroColumn";
@@ -8,15 +9,18 @@ import IntroColumn from "@/components/IntroColumn";
 // portrait et la colonne du nom restent en place quand on navigue.
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="relative grid min-h-dvh w-full grid-cols-1 gap-8 pb-[25vh] pt-8 md:grid-cols-[auto_auto_minmax(0,40rem)] md:justify-start md:items-center md:gap-12 md:py-0"> {/* mobile : pb-[25vh] laisse la fin du texte au-dessus des montagnes */}
+    <main className="relative grid min-h-dvh w-full grid-cols-1 gap-8 pb-[30vh] pt-8 md:grid-cols-[auto_auto_minmax(0,40rem)] md:justify-start md:items-center md:gap-12 md:py-0"> {/* mobile : pb-[30vh] réserve la place des montagnes (24vh), posées tout en bas de la page */}
       {/* Coin supérieur droit (hors grille grâce à `absolute`) */}
       <div className="absolute right-6 top-6 z-10 flex items-center gap-2">
         <ThemeToggle />
         <LanguageSwitch />
       </div>
 
-      {/* Colonne 1 : portrait (reste visible quand la page défile) */}
-      <FaceSvg className="mr-auto h-[40vh] w-auto md:sticky md:top-[7.5vh] md:h-[85vh] md:self-start" />
+      {/* Colonne 1 : portrait cliquable (reste visible quand la page défile).
+          Un clic le fait disparaître et lance le coureur sur les crêtes. */}
+      <FaceButton className="mr-auto h-[40vh] w-fit md:sticky md:top-[7.5vh] md:h-[85vh] md:self-start">
+        <FaceSvg className="h-full w-auto" />
+      </FaceButton>
 
       {/* Colonne 2 : nom + liens */}
       <IntroColumn />

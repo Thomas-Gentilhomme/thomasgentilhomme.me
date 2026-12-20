@@ -15,6 +15,8 @@ export type Entry = {
 export type Copy = {
   nav: { about: string; education: string; experience: string; projects: string };
   description: { short: string; long: string };
+  /** Portrait cliquable ↔ coureur sur les crêtes (StageProvider). */
+  stage: { run: string; back: string };
   education: Entry[];
   experience: Entry[];
   projects: Entry[];
@@ -36,6 +38,10 @@ export const content: Record<Lang, Copy> = {
       education: "Formation",
       experience: "Expérience",
       projects: "Projets",
+    },
+    stage: {
+      run: "Faire courir Thomas sur les crêtes",
+      back: "Revenir au portrait",
     },
     description : {
       short: [
@@ -243,6 +249,10 @@ export const content: Record<Lang, Copy> = {
       education: "Education",
       experience: "Experience",
       projects: "Projects",
+    },
+    stage: {
+      run: "Send Thomas running along the ridges",
+      back: "Back to the portrait",
     },
     description: {
       short: [

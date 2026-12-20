@@ -110,3 +110,98 @@ body {
     opacity: 1;
   }
 }
+
+/* ── Mini-moi en trail runner (components/TrailRunner.tsx) ────────────────
+   Un cycle de foulée dure 0,6 s. Rotations SVG : un angle négatif envoie le
+   membre vers l'avant (le coureur regarde à droite), positif vers l'arrière. */
+.rn-thigh {
+  animation: rn-thigh 0.6s ease-in-out infinite;
+}
+@keyframes rn-thigh {
+  0%,
+  100% {
+    transform: rotate(-38deg); /* jambe tendue vers l'avant */
+  }
+  50% {
+    transform: rotate(34deg); /* jambe poussée vers l'arrière */
+  }
+}
+.rn-shin {
+  animation: rn-shin 0.6s linear infinite;
+}
+@keyframes rn-shin {
+  0%,
+  100% {
+    transform: rotate(18deg);
+  }
+  25% {
+    transform: rotate(14deg);
+  }
+  50% {
+    transform: rotate(40deg);
+  }
+  65% {
+    transform: rotate(95deg); /* talon qui remonte */
+  }
+  85% {
+    transform: rotate(48deg);
+  }
+}
+.rn-arm {
+  animation: rn-arm 0.6s ease-in-out infinite;
+}
+@keyframes rn-arm {
+  0%,
+  100% {
+    transform: rotate(35deg); /* bras en arrière quand la jambe du même côté avance */
+  }
+  50% {
+    transform: rotate(-45deg);
+  }
+}
+/* Bâton : tourne autour de la main à l'inverse du bras. Angle final à l'écran
+   = bras + bâton : +15° (pointe en arrière) quand le bras recule, −15° (pointe
+   devant) quand il avance. */
+.rn-pole {
+  animation: rn-pole 0.6s ease-in-out infinite;
+}
+@keyframes rn-pole {
+  0%,
+  100% {
+    transform: rotate(-20deg);
+  }
+  50% {
+    transform: rotate(30deg);
+  }
+}
+/* Membres éloignés : décalés d'une demi-foulée et plus pâles. */
+.rn-far,
+.rn-far .rn-shin,
+.rn-far .rn-pole {
+  animation-delay: -0.3s;
+}
+.rn-far {
+  opacity: 0.55;
+}
+/* Léger rebond du corps, deux fois par foulée. */
+.rn-bob {
+  animation: rn-bob 0.3s ease-in-out infinite;
+}
+@keyframes rn-bob {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1.6px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rn-thigh,
+  .rn-shin,
+  .rn-arm,
+  .rn-pole,
+  .rn-bob {
+    animation: none;
+  }
+}
