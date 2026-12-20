@@ -9,7 +9,7 @@ import IntroColumn from "@/components/IntroColumn";
 // portrait et la colonne du nom restent en place quand on navigue.
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <main className="relative grid min-h-dvh w-full grid-cols-1 gap-8 pb-[30vh] pt-8 md:grid-cols-[auto_auto_minmax(0,40rem)] md:justify-start md:items-center md:gap-12 md:py-0"> {/* mobile : pb-[30vh] réserve la place des montagnes (24vh), posées tout en bas de la page */}
+    <main className="relative grid min-h-dvh w-full grid-cols-[auto_minmax(0,1fr)] gap-x-2 gap-y-8 pb-[30vh] pt-8 md:grid-cols-[auto_auto_minmax(0,40rem)] md:justify-start md:items-center md:gap-12 md:py-0"> {/* mobile : 2 colonnes (portrait | nom + liens), le contenu passe dessous ; pb-[30vh] réserve la place des montagnes (24vh), posées tout en bas de la page */}
       {/* Coin supérieur droit (hors grille grâce à `absolute`) */}
       <div className="absolute right-6 top-6 z-10 flex items-center gap-2">
         <ThemeToggle />
@@ -25,8 +25,8 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       {/* Colonne 2 : nom + liens */}
       <IntroColumn />
 
-      {/* Colonne 3 : le contenu propre à chaque page */}
-      <div className="min-w-0 md:max-h-[79dvh] md:self-start md:overflow-y-auto md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden md:pb-10 md:[mask-image:linear-gradient(to_bottom,black_calc(100%_-_2.5rem),transparent)] md:[-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%_-_3rem),transparent)]">
+      {/* Colonne 3 : le contenu propre à chaque page (mobile : sous les deux autres, sur toute la largeur) */}
+      <div className="col-span-2 min-w-0 md:col-span-1 md:max-h-[79dvh] md:self-start md:overflow-y-auto md:[scrollbar-width:none] md:[&::-webkit-scrollbar]:hidden md:pb-10 md:[mask-image:linear-gradient(to_bottom,black_calc(100%_-_2.5rem),transparent)] md:[-webkit-mask-image:linear-gradient(to_bottom,black_calc(100%_-_3rem),transparent)]">
         {children}
       </div>
     </main>

@@ -20,7 +20,7 @@ export default function IntroColumn() {
   const pathname = usePathname();
 
   return (
-    <section className="px-6 md:sticky md:top-0 md:self-start md:px-0 md:pt-16">
+    <section className="self-center pl-4 pr-6 md:sticky md:top-0 md:self-start md:px-0 md:pt-16">
       <h1 className="font-heading text-2xl font-semibold tracking-tight">
         <Link href="/">
           <TypedText

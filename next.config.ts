@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  allowedDevOrigins: ["100.95.53.64", "thomas-pc", "**.ts.net"],
   experimental: {
     agentFeedback: true,
   },

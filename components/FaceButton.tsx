@@ -41,7 +41,7 @@ export default function FaceButton({
       }}
       className={`pointer-events-none rounded-lg transition-[opacity,transform,height,margin] duration-500 ease-out focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground/40 ${
         hidden
-          ? "scale-95 opacity-0 max-md:-mb-8 max-md:h-0"
+          ? "scale-95 opacity-0 max-md:h-0" // écran étroit : replié pour que le nom reprenne la place
           : "hover:opacity-90 [&_path]:pointer-events-auto [&_path]:cursor-pointer"
       } ${className ?? ""}`}
     >
