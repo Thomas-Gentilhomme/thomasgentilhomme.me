@@ -14,7 +14,6 @@ export type Entry = {
 
 export type Copy = {
   nav: { about: string; education: string; experience: string; projects: string };
-  back: string;
   description: string;
   education: Entry[];
   experience: Entry[];
@@ -22,7 +21,6 @@ export type Copy = {
 };
 
 export const profile = {
-  name: "Thomas Gentilhomme",
   email: "t.gentilhomme@outlook.com",
   location: "Paris, France",
   linkedin: "https://www.linkedin.com/in/tgentilhomme/",
@@ -39,7 +37,6 @@ export const content: Record<Lang, Copy> = {
       experience: "Expérience",
       projects: "Projets",
     },
-    back: "← Accueil",
     description: [
       "Je suis un Ingénieur IA et Data Scientist avec plus de 4 ans d'expérience, travaillant actuellement chez [Ekimetrics](https://www.ekimetrics.com/).",
       "J'ai travaillé sur divers projets, notamment des systèmes basés sur des LLM, de la modélisation statistique bayésienne ainsi que du développement et du déploiement Python.",
@@ -241,7 +238,6 @@ export const content: Record<Lang, Copy> = {
       experience: "Experience",
       projects: "Projects",
     },
-    back: "← Home",
     description: [
       "I am an 4+years experienced AI Engineer and Data Scientist, currently working at [Ekimetrics](https://www.ekimetrics.com/).",
       "I have experience working on various projects, including LLM-based systems, Bayesian statistical modeling and Python development & deployment.",

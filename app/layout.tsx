@@ -1,19 +1,13 @@
 import type { Metadata } from "next";
 import {
   Cormorant_Garamond,
-  Geist_Mono,
-  JetBrains_Mono,
-  Manrope,
   Plus_Jakarta_Sans,
 } from "next/font/google";
+import Credits from "@/components/Credits";
+import LineArtMountains from "@/components/LineArtMountains";
+import WatercolorBackground from "@/components/WatercolorBackground";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import "./globals.css";
-
-// Texte courant
-const manrope = Manrope({
-  variable: "--font-manrope",
-  subsets: ["latin"],
-});
 
 // Titres (le nom)
 const cormorant = Cormorant_Garamond({
@@ -21,21 +15,9 @@ const cormorant = Cormorant_Garamond({
   subsets: ["latin"],
 });
 
-// Le nom de la variable doit être identique à celui utilisé dans globals.css
-// (--font-sans: var(--font-jetbrainsMono)).
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrainsMono",
-  subsets: ["latin"],
-});
-
-// Pour l'utiliser : --font-sans: var(--font-jakarta) dans globals.css
+// Texte courant (associée à font-sans dans globals.css)
 const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
   subsets: ["latin"],
 });
 
@@ -46,12 +28,25 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
+    // suppressHydrationWarning : le script ci-dessous ajoute data-theme à <html>
+    // avant que React ne démarre ; sans cet attribut, React signalerait un écart.
     <html
+      suppressHydrationWarning
       lang="en"
-      className={`${manrope.variable} ${cormorant.variable} ${jetbrainsMono.variable} ${jakarta.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${cormorant.variable} ${jakarta.variable} h-full antialiased`}
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`,
+          }}
+        />
+      </head>
       <body className="min-h-full flex flex-col">
+        <WatercolorBackground />
+        <LineArtMountains />
         <LanguageProvider>{children}</LanguageProvider>
+        <Credits />
       </body>
     </html>
   );
